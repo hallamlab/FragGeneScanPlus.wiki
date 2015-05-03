@@ -6,7 +6,6 @@ FragGeneScan-Plus for scalable high-throughput short-read open reading frame pre
 ###### [Overview](#overview-1)
 ###### [Setup and Dependencies](#setup-installation-and-configuration-1)
 ###### [Running FragGeneScan-Plus](#running-sofa-1)
-###### [References](#references-1)
 
 
 ## Overview
@@ -19,12 +18,7 @@ FragGeneScan-Plus has the following dependencies:
 
 - make
 - gcc 
- 
-## Running FragGeneScan-Plus
 
-
-Installation
-=============
 To install FragGeneScanPlus, please follow the steps below:
 
 1. Untar the downloaded file "FragGeneScanPlus.tar.gz". This will automatically generate the directory "FragGeneScan".
@@ -35,39 +29,36 @@ To install FragGeneScanPlus, please follow the steps below:
 	make clean
 	make
 
-If the Operation System is a Mac then running make will compile fine. If the Operating System is of a Linux distribution, remove
-the -DMAC_SEM portion from the Makefile and then run make. 
+If the Operation System is a Mac then running make will compile fine. If the Operating System is of a Linux distribution, remove the -DMAC_SEM portion from the Makefile and then run make. 
 
-
-Running the program
-====================
-1.  To run FragGeneScanPLus, 
+ 
+## Running FragGeneScan-Plus
 
 USAGE: ./FGS+ -s [seq_file_name] -m [max_mem_use] -o [output_file_name] -w [1 or 0] -t [train_file_name] -p [thread_num] -e [1 or 0] -d [1 or 0] 
 
 INFO: FragGeneScan will only output the amino acid files by default. To obtain the gene coordinate information set -e to 1 and for the DNA files set -d to 1
 
-       Mandatory parameters
-       -s [seq_file_name]:    sequence file name including the full path
-       -o [output_file_name]: output file name including the full path
-       -w [1 or 0]:           1 if the sequence file has complete genomic sequences
-                              0 if the sequence file has short sequence reads
-       -t [train_file_name]:  file name that contains model parameters; this file should be in the "train" directory
-                           Note that four files containing model parameters already exist in the "train" directory
-                           [complete] for complete genomic sequences or short sequence reads without sequencing error
-                           [sanger_5] for Sanger sequencing reads with about 0.5% error rate
-                           [sanger_10] for Sanger sequencing reads with about 1% error rate
-                           [454_5] for 454 pyrosequencing reads with about 0.5% error rate
-                           [454_10] for 454 pyrosequencing reads with about 1% error rate
-                           [454_30] for 454 pyrosequencing reads with about 3% error rate
-                           [illumina_5] for Illumina sequencing reads with about 0.5% error rate
-                           [illumina_10] for Illumina sequencing reads with about 1% error rate
+Mandatory parameters
+-s [seq_file_name]:    sequence file name including the full path
+-o [output_file_name]: output file name including the full path
+-w [1 or 0]:           1 if the sequence file has complete genomic sequences
+                       0 if the sequence file has short sequence reads
+-t [train_file_name]:  file name that contains model parameters; this file should be in the "train" directory
+                    Note that four files containing model parameters already exist in the "train" directory
+                    [complete] for complete genomic sequences or short sequence reads without sequencing error
+                    [sanger_5] for Sanger sequencing reads with about 0.5% error rate
+                    [sanger_10] for Sanger sequencing reads with about 1% error rate
+                    [454_5] for 454 pyrosequencing reads with about 0.5% error rate
+                    [454_10] for 454 pyrosequencing reads with about 1% error rate
+                    [454_30] for 454 pyrosequencing reads with about 3% error rate
+                    [illumina_5] for Illumina sequencing reads with about 0.5% error rate
+                    [illumina_10] for Illumina sequencing reads with about 1% error rate
 
-       Optional flags
-       -p [thread_num]     The number of threads used by FragGeneScan; default is 1 thread.
-       -e [1 or 0]         Output metadata for sequences.
-       -d [1 or 0]         Output DNA file.
-       -m [max_mem_usage]  Maximum amount of memory to be used per thread, in megabytes, default 1024 for 1GB
+Optional flags
+-p [thread_num]     The number of threads used by FragGeneScan; default is 1 thread.
+-e [1 or 0]         Output metadata for sequences.
+-d [1 or 0]         Output DNA file.
+-m [max_mem_usage]  Maximum amount of memory to be used per thread, in megabytes, default 1024 for 1GB
 
 
 2. To test FragGeneScanPlus with a complete genomic sequence,
@@ -85,10 +76,6 @@ INFO: FragGeneScan will only output the amino acid files by default. To obtain t
 [NC_000913-454.fna]: this sequence file has simulated reads (pyrosequencing, average length = 400 bp and sequencing error = 1%) generated using Metasim
 
 
-
-
-Output
-============
 Upon completion, FragGeneScanPlus can generate three files [output_file_name].faa , [output_file_name].out and [output_file_name].ffn. 
 
 1. The "[output_file_name].faa" file lists amino acid sequences corresponding to the putative genes in "[output_file_name].out". 
@@ -174,11 +161,4 @@ SVVAALMAMNEHCGKPLNDTRLLALMGELEGRISGSIHYDNVAPCFLGGMQLMIEENDIISQQVPGFDEWLWVLAYPGIK
 AHGRHLAGFIHACYSRQPELAAKLMKDVIAEPYRERLLPGFRQARQAVAEIGAVASGISGSGPTLFALCDKPETAQRVADWLGKNYLQNQEGFVHICRLD
 TAGARVLEN
 
-Here is an example:
 
-python SOFA1.1.py -i /PATH/TO/INPUT/FOLDER -s samplename -o /PATH/TO/OUTPUT/FOLDER --FlashExec /PATH/TO/FLASH-1.2.11/flash --LASTExec /PATH/TO/LAST/lastal --refdb /PATH/TO/Refdb --FragGeneScanExec /PATH/TO/FGS+/FGS+ --threads 8 --bitScore 20 --evalue 0.000001 --stage 1 --stage 2 --stage 3 --stage 4
-
-
-## References
-* [FLASH: Fast length adjustment of short reads to improve genome assemblies. T. Magoc and S. Salzberg. Bioinformatics 27:21 (2011), 2957-63.](http://ccb.jhu.edu/software/FLASH/FLASH-reprint.pdf)
-* [Adaptive seeds tame genomic sequence comparison. SM Kielbasa, R Wan, K Sato, P Horton, MC Frith, Genome Research 2011.](http://genome.cshlp.org/content/early/2011/02/04/gr.113985.110)
