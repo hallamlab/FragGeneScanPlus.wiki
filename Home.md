@@ -21,11 +21,11 @@ FragGeneScan-Plus has the following dependencies:
 
 To install FragGeneScanPlus, please follow the steps below:
 
-1. Download a release or clone the github repository.
+1. Download a [release](https://github.com/hallamlab/FragGeneScanPlus/releases) or clone the github repository and skip to step 3.
 
 2. Unzip the downloaded file "FragGeneScanPlus.tar.gz". This will automatically generate the directory "FragGeneScanPlus".
 
-4. Run make to compile and build the executable "FGS+" from the FragGeneScanPlus root directory.
+3. Run make to compile and build the executable "FGS+" from the FragGeneScanPlus root directory.
 
 * If the Operation System is a Mac then running make will compile fine. If the Operating System is of a Linux distribution, remove the -DMAC_SEM portion from the Makefile and then run make. 
 
@@ -157,5 +157,4 @@ VKVYAPASSANMSVGFDVLGAAVTPVDGALLGDVVTVEAAETFSLNNLGRFADKLPSEPRENIVYQCWERFCQELGKQIP
 SVVAALMAMNEHCGKPLNDTRLLALMGELEGRISGSIHYDNVAPCFLGGMQLMIEENDIISQQVPGFDEWLWVLAYPGIKVSTAEARAILPAQYRRQDCI
 AHGRHLAGFIHACYSRQPELAAKLMKDVIAEPYRERLLPGFRQARQAVAEIGAVASGISGSGPTLFALCDKPETAQRVADWLGKNYLQNQEGFVHICRLD
 TAGARVLEN
-
 
