@@ -1,13 +1,11 @@
-Welcome to the SOFA wiki! Here we have a knowledge base detailing installation, usage, and suggest tools for downstream analysis. 
+Welcome to the FragGeneScan-Plus wiki! Here we have a knowledge base detailing installation, usage, and suggest tools for downstream analysis. 
 
-SOFA: Short-ORF Functional Annotation Pipeline 
+FragGeneScan-Plus for scalable high-throughput short-read open reading frame prediction
 
 ## Table of Contents
 ###### [Overview](#overview-1)
 ###### [Setup and Dependencies](#setup-installation-and-configuration-1)
-###### [Running SOFA](#running-sofa-1)
-###### [Downstream Analysis](#downstream-analysis-1)
-###### [FAQ](#faq-1)
+###### [Running FragGeneScan-Plus](#running-sofa-1)
 ###### [References](#references-1)
 
 
@@ -17,7 +15,7 @@ Accurate description of the microbial communities driving matter and energy tran
 
 ## Setup and Dependencies
 
-SOFA has the following dependencies:
+FragGeneScan-Plus has the following dependencies:
 
 - Python 2.7 (modules optparse, sys, re, csv, traceback, pickle, os, glob)
 - [FLASH](http://ccb.jhu.edu/software/FLASH/) - the [manual](https://github.com/genome-vendor/FLASH/blob/master/MANUAL) and the [paper](http://www.ncbi.nlm.nih.gov/pubmed/21903629)
@@ -25,10 +23,8 @@ SOFA has the following dependencies:
 - [LAST](https://github.com/dongjaek/LAST) - A version of LAST that has been adapted to produce BLAST like tabular output and provide BLAST like e-values and bit-scores 
 - a reference database. We recommend using the [RefSeq](http://www.ncbi.nlm.nih.gov/refseq/) database clustered at 85% similarity
 
-Source code for the binaries required by SOFA are included as separate directories in the project root directory. Please run make in the project root directory to generate the required binaries. The most recent versions of the required binaries can be found in the aforementioned repositories
-
  
-## Running SOFA
+## Running FragGeneScan-Plus
 
 You can see the following messages by running "python SOFA1.1.py -h":
 
@@ -99,22 +95,6 @@ Here is an example:
 
 python SOFA1.1.py -i /PATH/TO/INPUT/FOLDER -s samplename -o /PATH/TO/OUTPUT/FOLDER --FlashExec /PATH/TO/FLASH-1.2.11/flash --LASTExec /PATH/TO/LAST/lastal --refdb /PATH/TO/Refdb --FragGeneScanExec /PATH/TO/FGS+/FGS+ --threads 8 --bitScore 20 --evalue 0.000001 --stage 1 --stage 2 --stage 3 --stage 4
 
-## Downstream Analysis
-
-Ultimately SOFA provides a ".SOFA.final.faa" file - A FASTA file of amino acid sequences that is deduplicated and for which every sequence had at least 1 hit in the reference database used for deduplication. This means SOFA outputs are compatible with any software requiring a FASTA file of amino acid sequences, making downstream analysis flexible.
-
-We recommend using [MetaPathways](https://github.com/hallamlab/MetaPathways2) - it's simple, the ".SOFA.final.faa" can be directly used as input. MetaPathways can then be used to annotate the sequences, produce environmental Pathway Genome Databases (ePGDBs), as well as create easily exportable tables of ORF counts and annotations.  
-
-## FAQ
-
-**1. Why FLASH?**
-FLASH, in our opinion, is a very well implemented software. It's fast, easy to install and easy to use.
-
-**2. Why FGS+?**
-FGS+ is fast! and when processing large data, speed is important. Let us know if you need a version of SOFA compatible with other versions of FGS. 
-
-**3. Why LAST?**
-again it's ~80 times faster than BLAST and with the implementation found [here](https://github.com/dongjaek/LAST) the user can specify the bit-Score and e-value cutoff and produce BLAST like tabular output. Let us know if you need a version of SOFA compatible with other versions of LAST.
 
 ## References
 * [FLASH: Fast length adjustment of short reads to improve genome assemblies. T. Magoc and S. Salzberg. Bioinformatics 27:21 (2011), 2957-63.](http://ccb.jhu.edu/software/FLASH/FLASH-reprint.pdf)
