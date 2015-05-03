@@ -1,4 +1,4 @@
-Welcome to the FragGeneScan-Plus wiki! Here we have a knowledge base detailing installation, usage, and suggest tools for downstream analysis. 
+Welcome to the FragGeneScan-Plus wiki! Here we have a knowledge base detailing installation and usage of FragGeneScan-Plus.
 
 FragGeneScan-Plus for scalable high-throughput short-read open reading frame prediction
 
@@ -11,85 +11,168 @@ FragGeneScan-Plus for scalable high-throughput short-read open reading frame pre
 
 ## Overview
 
-Accurate description of the microbial communities driving matter and energy transformation in complex ecosystems such as soils cannot yet be effectively accomplished using assembly-based approaches despite the rise of next generation sequencing technologies. Here we present SOFA, a modular open source pipeline enabling comparative functional annotation of unassembled short-read data. The pipeline attempts to merge mate pairs in fastq files, predicts open reading frames (ORFs) on merged and unmerged reads as small as 70 bps, and completes an additional step, we term 'deduplication'. Deduplication prevents the double counting of ORFs predicted from unmerged paired-end reads by checking for homologous annotations that span the same gene, allowing for quantitatively accurate gene counts. SOFA enables downstream processing stages within the existing MetaPathways pipeline.
+A fundamental step in the analysis of environmental sequence information is the prediction of potential genes or open reading frames (ORFs) encoding the metabolic potential of individual cells and entire microbial communities. FragGeneScan, a software designed to predict intact and incomplete ORFs on short sequencing reads combines codon usage bias, sequencing error models and start/stop codon patterns in a hidden Markov model to find the most likely path of hidden states from a given input sequence, provides a promising route for gene recovery in environmental datasets with incomplete assemblies. However, the current implementation of FragGeneScan does not scale efficiently with increasing input data size. This limits application of FragGeneScan to contemporary environmental datasets that can exceed 100s of Gb. Here, we present FragGeneScan-Plus, an improved implementation of the FragGeneScan gene prediction model that leverages algorithmic thread synchronization and efficient in-memory data management to utilize multiple CPU cores without blocking I/O operations. FragGeneScan-Plus can process data approximately 5-times faster than FragGeneScan using a single core and approximately 50-times faster using eight hyper-threaded cores when benchmarked against simulated and real world environmental datasets of varying complexity.
 
 ## Setup and Dependencies
 
 FragGeneScan-Plus has the following dependencies:
 
-- Python 2.7 (modules optparse, sys, re, csv, traceback, pickle, os, glob)
-- [FLASH](http://ccb.jhu.edu/software/FLASH/) - the [manual](https://github.com/genome-vendor/FLASH/blob/master/MANUAL) and the [paper](http://www.ncbi.nlm.nih.gov/pubmed/21903629)
-- [FragGeneScan+](https://github.com/dongjaek/FragGeneScanPlus) - a threaded version of FGS that is 5 times faster using 1 thread and 50 times faster using 8 hyper threaded cores
-- [LAST](https://github.com/dongjaek/LAST) - A version of LAST that has been adapted to produce BLAST like tabular output and provide BLAST like e-values and bit-scores 
-- a reference database. We recommend using the [RefSeq](http://www.ncbi.nlm.nih.gov/refseq/) database clustered at 85% similarity
-
+- make
+- gcc 
  
 ## Running FragGeneScan-Plus
 
-You can see the following messages by running "python SOFA1.1.py -h":
 
-This script takes an interleaved FASTQ file and uses the SOFA pipeline:
+Installation
+=============
+To install FragGeneScanPlus, please follow the steps below:
 
-             Stage 1. : SOFA uses FLASH to merge pairs of reads when possible and produces two
-			 FASTQ file containing merged and unmerged reads
+1. Untar the downloaded file "FragGeneScanPlus.tar.gz". This will automatically generate the directory "FragGeneScan".
 
-             Stage 2. : SOFA concatenates the FASTQ files from stage 1 and converts
-			 the FASTQ to FASTA format and provides a mapping file
+2. Make sure that you also have the gcc C compiler.
 
-             Stage 3. : Predicts ORFs using FragGeneScan+ and produces a .faa file 
+3. Run "makefile" to compile and build executable "FGS+"
+	make clean
+	make
 
-             Stage 4. : The resulting unmerged reads in the .faa file are LASTED against a 
-                        clustered reference protein database (REFSEQ proteins at 85% similarity). 
-                        If both the reads of a pairs have hits with the same protein function then
-                        one of the reads is removed. The final ORFs are in a .FINAL.faa file
+If the Operation System is a Mac then running make will compile fine. If the Operating System is of a Linux distribution, remove
+the -DMAC_SEM portion from the Makefile and then run make. 
 
-Usage: SOFA1.1.py -i <inputfolder> -s <sampleName> -o <outputFolder> --FlashExec <FLASH_executable>
-       --FragGeneScanExec <FragGeneScan_executable> --LASTExec <LAST_executable> --stage s 
-       (optional flags: --tempdirs t --bitScore bs  --evalue ev --tempdirs <tempdirs>)
 
-Options:	
-       -h, --help            Show this help message and exit
+Running the program
+====================
+1.  To run FragGeneScanPLus, 
 
-       -i INPUTFOLDER 	     The path to the input folder
+USAGE: ./FGS+ -s [seq_file_name] -m [max_mem_use] -o [output_file_name] -w [1 or 0] -t [train_file_name] -p [thread_num] -e [1 or 0] -d [1 or 0] 
 
-       -s SAMPLE_NAME 	     Sample name - DO NOT include the file extension
+INFO: FragGeneScan will only output the amino acid files by default. To obtain the gene coordinate information set -e to 1 and for the DNA files set -d to 1
 
-       -o OUTPUTFOLDER	     The output foldername
+       Mandatory parameters
+       -s [seq_file_name]:    sequence file name including the full path
+       -o [output_file_name]: output file name including the full path
+       -w [1 or 0]:           1 if the sequence file has complete genomic sequences
+                              0 if the sequence file has short sequence reads
+       -t [train_file_name]:  file name that contains model parameters; this file should be in the "train" directory
+                           Note that four files containing model parameters already exist in the "train" directory
+                           [complete] for complete genomic sequences or short sequence reads without sequencing error
+                           [sanger_5] for Sanger sequencing reads with about 0.5% error rate
+                           [sanger_10] for Sanger sequencing reads with about 1% error rate
+                           [454_5] for 454 pyrosequencing reads with about 0.5% error rate
+                           [454_10] for 454 pyrosequencing reads with about 1% error rate
+                           [454_30] for 454 pyrosequencing reads with about 3% error rate
+                           [illumina_5] for Illumina sequencing reads with about 0.5% error rate
+                           [illumina_10] for Illumina sequencing reads with about 1% error rate
 
-       --FlashExec	     FLASH Executable
+       Optional flags
+       -p [thread_num]     The number of threads used by FragGeneScan; default is 1 thread.
+       -e [1 or 0]         Output metadata for sequences.
+       -d [1 or 0]         Output DNA file.
+       -m [max_mem_usage]  Maximum amount of memory to be used per thread, in megabytes, default 1024 for 1GB
 
-       --LASTExec	     LAST Executable
 
-       --refdb 	             RefDB for the de-deduplication
+2. To test FragGeneScanPlus with a complete genomic sequence,
 
-       --FragGeneScanExec    FragGeneScan+ Executable
+./FGS+ -genome=./example/NC_000913.fna -out=./example/NC_000913.test  -complete=1  -train=complete
 
-       --stage 	             The stages to execute 1 : FLASH; 2 : Format files; 3 : FragGeneScan+ and  4 : Deduplication
+[NC_000913.fna]: this sequence file has the complete genomic sequence of E.coli
 
-       --threads 	     The number of threads to use with FragGeneScan+
 
-       --bitScore	     Optional bit-Score cutoff value (default is 20)
 
-       --evalue	             Optional e-value cutoff value (0.000001)
+3. To test FragGeneScanPlus with sequencing reads,
 
-       --tempdirs 	     The temp directories to use - default is usually fine (no need to specify)
+./FGS+ -genome=./example/NC_000913-454.fna -out=./example/NC_000913-454.test  -complete=0  -train=454_10
 
-You can specify one or more stages and they will run consecutively (e.g.; --stage 1 --stage 2 --stage 3 --stage 4)
-We suggest testing each stage individually on your computer using a small FASTQ file to start - but once you're up and running it's usually most efficient to run all stages in the same command. 
+[NC_000913-454.fna]: this sequence file has simulated reads (pyrosequencing, average length = 400 bp and sequencing error = 1%) generated using Metasim
 
-SOFA will produce a folder with the name specified in the -o option. Inside this there will be four additional folders.  
 
-     -stage 1 - contains FLASH outputs
 
-     -stage 2 - contains a mapping file (with original sequence names and SOFA names. Merged sequences get an "_0"     and unmerged reads get "_1" or "_2" and a ".sofa" file - a FASTA file created by combining and converting the combined and uncombined FASTQ  files 
- 
-     -stage 3 - FGS+ output. A single FASTA file of amino acid sequences (ORFs predicted by FGS+)
 
-     -stage 4 - .LASTout and .LASTout.tmp used for the deduplication. 
-           .status file. A file containing the names and status (not a duplicate, duplicate, no hit) of every sequence
-           .dups.removed.faa a FASTA file containing duplicate read pairs removed
-           .nohit.faa a FASTA file containing sequences with no significant hits in the reference database 
-           .SOFA.final.faa a FASTA file with all non duplicate sequences that also had hits in the reference database
+Output
+============
+Upon completion, FragGeneScanPlus can generate three files [output_file_name].faa , [output_file_name].out and [output_file_name].ffn. 
+
+1. The "[output_file_name].faa" file lists amino acid sequences corresponding to the putative genes in "[output_file_name].out". 
+The "[output_file_name].faa" file is always generated and needs no flags to trigger it's output.
+An example of the "[output_file_name].faa" file looks like this,
+
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome start=108 e
+nd=338 strand=-
+VVTSLPLVEKKSPHCQVRAFFCVSCTRQPAPLPVVMVMVVVMVVLMRFMDVVYSVIFICLCAMPILVKVFSDLSQ
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome start=343 e
+nd=2799 strand=+
+LKFGGTSVANAERFLRVADILESNARQGQVATVLSAPAKITNHLVAMIEKTISGQDALPNISDAERIFAELLTGLAAAQPGFPLAQLKTFVDQEFAQIKH
+VLHGISLLGQCPDSINAALICRGEKMSIAIMAGVLEARGHNVTVIDPVEKLLAVGHYLESTVDIAESTRRIAASRIPADHMVLMAGFTAGNEKGELVVLG
+RNGSDYSAAVLAACLRADCCEIWTDVDGVYTCDPRQVPDARLLKSMSYQEAMELSYFGAKVLHPRTITPIAQFQIPCLIKNTGNPQAPGTLIGASRDEDE
+LPVKGISNLNNMAMFSVSGPGMKGMVGMAARVFAAMSRARISVVLITQSSSEYSISFCVPQSDCVRAERAMQEEFYLELKEGLLEPLAVTERLAIISVVG
+DGMRTLRGISAKFFAALARANINIVAIAQGSSERSISVVVNNDDATTGVRVTHQMLFNTDQVIEVFVIGVGGVGGALLEQLKRQQSWLKNKHIDLRVCGV
+ANSKALLTNVHGLNLENWQEELAQAKEPFNLGRLIRLVKEYHLLNPVIVDCTSSQAVADQYADFLREGFHVVTPNKKANTSSMDYYHQLRYAAEKSRRKF
+LYDTNVGAGLPVIENLQNLLNAGDELMKFSGILSGSLSYIFGKLDEGMSFSEATTLAREMGYTEPDPRDDLSGMDVARKLLILARETGRELELADIEIEP
+VLPAEFNAEGDVAAFMANLSQLDDLFAARVAKARDEGKVLRYVGNIDEDGVCRVKIAEVDGNDPLFKVKNGENALAFYSHYYQPLPLVLRGYGAGNDVTA
+AGVFADLLRTLSWKLGV
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome start=2801
+end=3733 strand=+
+VKVYAPASSANMSVGFDVLGAAVTPVDGALLGDVVTVEAAETFSLNNLGRFADKLPSEPRENIVYQCWERFCQELGKQIPVAMTLEKNMPIGSGLGSSAC
+SVVAALMAMNEHCGKPLNDTRLLALMGELEGRISGSIHYDNVAPCFLGGMQLMIEENDIISQQVPGFDEWLWVLAYPGIKVSTAEARAILPAQYRRQDCI
+AHGRHLAGFIHACYSRQPELAAKLMKDVIAEPYRERLLPGFRQARQAVAEIGAVASGISGSGPTLFALCDKPETAQRVADWLGKNYLQNQEGFVHICRLD
+TAGARVLEN
+
+
+
+2. The "[output_file_name].out" file lists the coordinates of putative genes. This file consists of five columns (start position, end position, strand, frame, score).
+This file is not automatically generated. To obtain this file set the -e flag to 1
+An example of the "[output_file_name].out" file looks like this,
+
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome
+108     440     -       3       1.378688
+337     2799    +       1       1.303498
+2801    3733    +       2       1.317386
+3734    5020    +       2       1.293573
+5234    5530    +       2       1.354725
+5683    6459    -       1       1.290816
+6529    7959    -       1       1.326412
+8238    9191    +       3       1.286832
+9306    9893    +       3       1.317067
+
+
+3. The "[output_file_name].ffn" file lists nucleotide sequences corresponding to the putative genes in "[output_file_name].out".
+This file is not automatically generated. To obtain this file set the -d flag to 1
+An example of the "[output_file_name].out" file looks like this,
+
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome start=108 e
+nd=338 strand=-
+GTTGTTACCTCGTTACCTTTGGTCGAAAAAAAAAGCCCGCACTGTCAGGTGCGGGCTTTTTTCTGTGTTTCCTGTACGCGTCAGCCCGCACCGTTACCTG
+TGGTAATGGTGATGGTGGTGGTAATGGTGGTGCTAATGCGTTTCATGGATGTTGTGTACTCTGTAATTTTTATCTGTCTGTGCGCTATGCCTATATTGGT
+TAAAGTATTTAGTGACCTAAGTCAA
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome start=343 e
+nd=2799 strand=+
+TTGAAGTTCGGCGGTACATCAGTGGCAAATGCAGAACGTTTTCTGCGTGTTGCCGATATTCTGGAAAGCAATGCCAGGCAGGGGCAGGTGGCCACCGTCC
+TCTCTGCCCCCGCCAAAATCACCAACCACCTGGTGGCGATGATTGAAAAAACCATTAGCGGCCAGGATGCTTTACCCAATATCAGCGATGCCGAACGTAT
+TTTTGCCGAACTTTTGACGGGACTCGCCGCCGCCCAGCCGGGGTTCCCGCTGGCGCAATTGAAAACTTTCGTCGATCAGGAATTTGCCCAAATAAAACAT
+GTCCTGCATGGCATTAGTTTGTTGGGGCAGTGCCCGGATAGCATCAACGCTGCGCTGATTTGCCGTGGCGAGAAAATGTCGATCGCCATTATGGCCGGCG
+
+
+3. The third file is '[output_file_name].faa", which lists amino acid sequences corresponding to the putative genes in "[output_file_name].out". For example,
+
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome start=108 e
+nd=338 strand=-
+VVTSLPLVEKKSPHCQVRAFFCVSCTRQPAPLPVVMVMVVVMVVLMRFMDVVYSVIFICLCAMPILVKVFSDLSQ
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome start=343 e
+nd=2799 strand=+
+LKFGGTSVANAERFLRVADILESNARQGQVATVLSAPAKITNHLVAMIEKTISGQDALPNISDAERIFAELLTGLAAAQPGFPLAQLKTFVDQEFAQIKH
+VLHGISLLGQCPDSINAALICRGEKMSIAIMAGVLEARGHNVTVIDPVEKLLAVGHYLESTVDIAESTRRIAASRIPADHMVLMAGFTAGNEKGELVVLG
+RNGSDYSAAVLAACLRADCCEIWTDVDGVYTCDPRQVPDARLLKSMSYQEAMELSYFGAKVLHPRTITPIAQFQIPCLIKNTGNPQAPGTLIGASRDEDE
+LPVKGISNLNNMAMFSVSGPGMKGMVGMAARVFAAMSRARISVVLITQSSSEYSISFCVPQSDCVRAERAMQEEFYLELKEGLLEPLAVTERLAIISVVG
+DGMRTLRGISAKFFAALARANINIVAIAQGSSERSISVVVNNDDATTGVRVTHQMLFNTDQVIEVFVIGVGGVGGALLEQLKRQQSWLKNKHIDLRVCGV
+ANSKALLTNVHGLNLENWQEELAQAKEPFNLGRLIRLVKEYHLLNPVIVDCTSSQAVADQYADFLREGFHVVTPNKKANTSSMDYYHQLRYAAEKSRRKF
+LYDTNVGAGLPVIENLQNLLNAGDELMKFSGILSGSLSYIFGKLDEGMSFSEATTLAREMGYTEPDPRDDLSGMDVARKLLILARETGRELELADIEIEP
+VLPAEFNAEGDVAAFMANLSQLDDLFAARVAKARDEGKVLRYVGNIDEDGVCRVKIAEVDGNDPLFKVKNGENALAFYSHYYQPLPLVLRGYGAGNDVTA
+AGVFADLLRTLSWKLGV
+>gi|49175990|ref|NC_000913.2| Escherichia coli str. K-12 substr. MG1655, complete genome start=2801
+end=3733 strand=+
+VKVYAPASSANMSVGFDVLGAAVTPVDGALLGDVVTVEAAETFSLNNLGRFADKLPSEPRENIVYQCWERFCQELGKQIPVAMTLEKNMPIGSGLGSSAC
+SVVAALMAMNEHCGKPLNDTRLLALMGELEGRISGSIHYDNVAPCFLGGMQLMIEENDIISQQVPGFDEWLWVLAYPGIKVSTAEARAILPAQYRRQDCI
+AHGRHLAGFIHACYSRQPELAAKLMKDVIAEPYRERLLPGFRQARQAVAEIGAVASGISGSGPTLFALCDKPETAQRVADWLGKNYLQNQEGFVHICRLD
+TAGARVLEN
 
 Here is an example:
 
