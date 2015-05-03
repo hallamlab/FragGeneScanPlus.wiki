@@ -37,26 +37,25 @@ USAGE: ./FGS+ -s [seq_file_name] -m [max_mem_use] -o [output_file_name] -w [1 or
 INFO: FragGeneScan will only output the amino acid files by default. To obtain the gene coordinate information set -e to 1 and for the DNA files set -d to 1
 
 Mandatory parameters
--s [seq_file_name]:    sequence file name including the full path
--o [output_file_name]: output file name including the full path
--w [1 or 0]:           1 if the sequence file has complete genomic sequences
-                       0 if the sequence file has short sequence reads
--t [train_file_name]:  file name that contains model parameters; this file should be in the "train" directory
-                    Note that four files containing model parameters already exist in the "train" directory
-                    [complete] for complete genomic sequences or short sequence reads without sequencing error
-                    [sanger_5] for Sanger sequencing reads with about 0.5% error rate
-                    [sanger_10] for Sanger sequencing reads with about 1% error rate
-                    [454_5] for 454 pyrosequencing reads with about 0.5% error rate
-                    [454_10] for 454 pyrosequencing reads with about 1% error rate
-                    [454_30] for 454 pyrosequencing reads with about 3% error rate
-                    [illumina_5] for Illumina sequencing reads with about 0.5% error rate
-                    [illumina_10] for Illumina sequencing reads with about 1% error rate
+* -s [seq_file_name]:    sequence file name including the full path
+* -o [output_file_name]: output file name including the full path
+* -w [1 or 0]:           1 if the sequence file has complete genomic sequences 0 if the sequence file has short sequence reads
+* -t [train_file_name]:  file name that contains model parameters; this file should be in the "train" directory
+*                     Note that four files containing model parameters already exist in the "train" directory
+*                     [complete] for complete genomic sequences or short sequence reads without sequencing error
+*                     [sanger_5] for Sanger sequencing reads with about 0.5% error rate
+*                     [sanger_10] for Sanger sequencing reads with about 1% error rate
+*                     [454_5] for 454 pyrosequencing reads with about 0.5% error rate
+*                     [454_10] for 454 pyrosequencing reads with about 1% error rate
+*                     [454_30] for 454 pyrosequencing reads with about 3% error rate
+*                     [illumina_5] for Illumina sequencing reads with about 0.5% error rate
+*                     [illumina_10] for Illumina sequencing reads with about 1% error rate
 
 Optional flags
--p [thread_num]     The number of threads used by FragGeneScan; default is 1 thread.
--e [1 or 0]         Output metadata for sequences.
--d [1 or 0]         Output DNA file.
--m [max_mem_usage]  Maximum amount of memory to be used per thread, in megabytes, default 1024 for 1GB
+* -p [thread_num]     The number of threads used by FragGeneScan; default is 1 thread.
+* -e [1 or 0]         Output metadata for sequences.
+* -d [1 or 0]         Output DNA file.
+* -m [max_mem_usage]  Maximum amount of memory to be used per thread, in megabytes, default 1024 for 1GB
 
 
 2. To test FragGeneScanPlus with a complete genomic sequence,
