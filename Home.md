@@ -21,11 +21,11 @@ FragGeneScan-Plus has the following dependencies:
 
 To install FragGeneScanPlus, please follow the steps below:
 
-1. Unzip the downloaded file "FragGeneScanPlus.tar.gz". This will automatically generate the directory "FragGeneScanPlus".
+1. Download a release or clone the github repository.
 
-2. Make sure that you also have the gcc C compiler.
+2. Unzip the downloaded file "FragGeneScanPlus.tar.gz". This will automatically generate the directory "FragGeneScanPlus".
 
-3. Run make to compile and build executable "FGS+"
+4. Run make to compile and build the executable "FGS+" from the FragGeneScanPlus root directory.
 
 * If the Operation System is a Mac then running make will compile fine. If the Operating System is of a Linux distribution, remove the -DMAC_SEM portion from the Makefile and then run make. 
 
