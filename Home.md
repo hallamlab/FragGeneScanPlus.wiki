@@ -52,7 +52,7 @@ Optional flags
 * -p [thread_num]     The number of threads used by FragGeneScan; default is 1 thread.
 * -e [1 or 0]         Output metadata for sequences.
 * -d [1 or 0]         Output DNA file.
-* -m [max_mem_usage]  Maximum amount of memory to be used per thread, in megabytes, default 1024 for 1GB
+* -m [max_mem_usage]  Maximum amount of memory to be used by the application, in megabytes, default 1024 for 1GB
 
 
 2. To test FragGeneScanPlus with a complete genomic sequence,
