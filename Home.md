@@ -7,6 +7,7 @@ FragGeneScan-Plus for scalable high-throughput short-read open reading frame pre
 ###### [Setup and Dependencies](#setup-and-dependencies-1)
 ###### [Running FragGeneScan-Plus](#running-fraggenescan-plus-1)
 ###### [Differences Between FragGeneScan-Plus and FragGeneScan](#differences-between-fraggenescan-plus-and-fraggenescan-1)
+###### [Citation](#citation-1)
 
 ## Overview
 
@@ -168,3 +169,7 @@ TAGARVLEN
 
 FragGeneScan-Plus supports a highly efficient threading model allowing it to scale to modern datasets.
 It also supports standard input output through the usage of pipes allowing it to be implemented as a part of UNIX pipelines.
+
+## Citation
+If you enjoy the software and are using it in an academic setting please cite our paper which can be found here:
+http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=7300341&tag=1
