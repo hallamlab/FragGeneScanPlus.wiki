@@ -39,7 +39,9 @@ To install FragGeneScanPlus, please follow the steps below:
 
 Mandatory parameters
 * -s [seq_file_name]:    sequence file name including the full path
+*                        for standard input specify as stdin
 * -o [output_file_name]: output file name including the full path
+*                        for standard output specify as stdout
 * -w [1 or 0]:           1 if the sequence file has complete genomic sequences 0 if the sequence file has short sequence reads
 * -t [train_file_name]:  file name that contains model parameters; this file should be in the "train" directory
 *                     Note that four files containing model parameters already exist in the "train" directory
