@@ -165,3 +165,6 @@ AHGRHLAGFIHACYSRQPELAAKLMKDVIAEPYRERLLPGFRQARQAVAEIGAVASGISGSGPTLFALCDKPETAQRVAD
 TAGARVLEN
 
 ## Differences Between FragGeneScan-Plus and FragGeneScan
+
+FragGeneScan-Plus supports a highly efficient threading model allowing it to scale to modern datasets.
+It also supports standard input output through the usage of pipes allowing it to be implemented as a part of UNIX pipelines.
