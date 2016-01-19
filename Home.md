@@ -6,7 +6,7 @@ FragGeneScan-Plus for scalable high-throughput short-read open reading frame pre
 ###### [Overview](#overview-1)
 ###### [Setup and Dependencies](#setup-and-dependencies-1)
 ###### [Running FragGeneScan-Plus](#running-fraggenescan-plus-1)
-###### [Differences Between FragGeneScan-Plus and FragGeneScan]
+###### [Differences Between FragGeneScan-Plus and FragGeneScan](#differences-between-fraggenescan-plus-and-fraggenescan-1)
 
 ## Overview
 
