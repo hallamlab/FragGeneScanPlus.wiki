@@ -31,7 +31,7 @@ To install FragGeneScanPlus, please follow the steps below:
 
 **USAGE:** ./FGS+ -s [seq_file_name] -m [max_mem_use] -o [output_file_name] -w [1 or 0] -t [train_file_name] -p [thread_num] -e [1 or 0] -d [1 or 0] 
 
-**EXAMPLE USAGE:** ./FGS+ -s example/NC_000913-454.fna -o output -w 0 -t 454_5 -p 16 -e 1 -d 1 
+**EXAMPLE USAGE:** ./FGS+ -s example/NC_000913-454.fna -o output -w 0 -t 454_5 -p 16
 
 **MINIMAL USAGE:** ./FGS+ -s [seq_file_name] -o [output_file_name] -w [1 or 0] -t [train_file_name] 
 
