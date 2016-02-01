@@ -169,6 +169,7 @@ TAGARVLEN
 
 FragGeneScan-Plus supports a highly efficient threading model allowing it to scale to modern datasets.
 It also supports standard input output through the usage of pipes allowing it to be implemented as a part of UNIX pipelines.
+A variety of issues have been resolved allowing a more fluid bug free usage. If a issue is encountered please post it to the github issues with the command used to generate the bug, a report of what the bug is and the data used to generate the bug.
 
 ## Citation
 If you enjoy the software and are using it in an academic setting please cite our paper which can be found here:
