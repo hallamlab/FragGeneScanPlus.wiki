@@ -69,18 +69,7 @@ Optional flags
 
 2. To test FragGeneScanPlus with a complete genomic sequence,
 
-./FGS+ -genome=./example/NC_000913.fna -out=./example/NC_000913.test  -complete=1  -train=complete
-
-[NC_000913.fna]: this sequence file has the complete genomic sequence of E.coli
-
-
-
-3. To test FragGeneScanPlus with sequencing reads,
-
-./FGS+ -genome=./example/NC_000913-454.fna -out=./example/NC_000913-454.test  -complete=0  -train=454_10
-
-[NC_000913-454.fna]: this sequence file has simulated reads (pyrosequencing, average length = 400 bp and sequencing error = 1%) generated using Metasim
-
+ ./FGS+ -s example/NC_000913-454.fna -o output -w 0 -t 454_5 -p 16
 
 Upon completion, FragGeneScanPlus can generate three files [output_file_name].faa , [output_file_name].out and [output_file_name].ffn. 
 
